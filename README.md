@@ -1,12 +1,14 @@
 # Clinic Visit Planner
 
-**When should you leave for the clinic?** People coordinating a clinic visit must count backwards through travel, transfers, parking and early check-in. The start can fall on the previous day.
+## Project description
 
-## Project brief
+Work backwards from a clinic appointment to find when to start getting ready, leave home and check in.
 
-Intended users are people arranging transport to a clinic. Use local clock time. Add steps in the order you will do them, ending with any time the clinic asks you to arrive early. Keep names and medical details out of the plan.
+Enter the appointment time and add steps in order, such as getting ready, travel, parking and early check-in. Allow enough minutes for each step. The planner prints a timetable and flags any step that starts the previous day. No patient details are needed.
 
-**V1 must deliver** — Work backwards from an appointment and show each step with explicit day changes. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+## What you can do
+
+Work backwards from an appointment and show each step with explicit day changes. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Bookings, patient records, diagnosis, reminders, route lookups and live travel data. No account, cloud sync or third-party integration.
 
