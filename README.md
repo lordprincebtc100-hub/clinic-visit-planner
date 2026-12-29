@@ -16,9 +16,9 @@ For a 00:30 appointment, 30 minutes of preparation starts at midnight. One extra
 
 ## What you can do
 
-Work backwards from an appointment and show each step with explicit day changes. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+Work backwards from an appointment and show each step with explicit day changes. Optionally preview and download a generic personal-preparation calendar block (.ics), using a specified date and IANA time zone. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
-**Outside v1** — Bookings, patient records, diagnosis, reminders, route lookups and live travel data. No account, cloud sync or third-party integration.
+**Outside v1** — Bookings, patient records, diagnosis, automatic reminders, route lookups and live travel data. No account, cloud sync or third-party integration.
 
 ## Acceptance example
 
@@ -85,3 +85,16 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 ## Release and privacy
 
 No patient records. Verify dates, time zones, travel conditions and appointment details separately. See the [deployment, data handling and recovery checklist](RELEASE.md).
+
+## Calendar export acceptance check
+
+Choose the existing fictional example (00:30 visit; 60 minutes of preparation).
+Enter date 2027-01-02 and zone Europe/London, preview and download the calendar
+block. It must run from 2027-01-01 23:30 to 2027-01-02 00:30 local time, with generic
+title **Personal preparation** and no names, row labels or medical details.
+The file uses UTC start/end and a random non-identifying UID. Non-existent or
+ambiguous appointment times at clock changes are rejected; an interval crossing
+a clock change uses elapsed minutes and displays a warning. Verify actual
+appointment details with the clinic. Import is voluntary, offline file creation
+does not share data, and a calendar service may sync imported files or expose
+them to shared calendar viewers. The date/time zone are not stored in saved plans.

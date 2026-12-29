@@ -52,6 +52,24 @@ def check(browser, directory):
             assert page.inner_text("#result strong") == original
             assert page.pdf().startswith(b"%PDF")
             page.click("#unpin")
+            if directory.resolve().parent.name == "clinic-visit-planner":
+                page.fill("#appointmentDate", "2027-01-02")
+                page.fill("#appointmentZone", "Europe/London")
+                page.click("#previewCalendar")
+                assert "01/01/2027" in page.inner_text("#calendarMessage")
+                assert "23:30" in page.inner_text("#calendarMessage")
+                with page.expect_download() as downloaded:
+                    page.click("#downloadCalendar")
+                calendar = downloaded.value.path().read_text()
+                assert "DTSTART:20270101T233000Z" in calendar
+                assert "DTEND:20270102T003000Z" in calendar
+                assert "SUMMARY:Personal preparation" in calendar
+                assert "A" * 45 not in calendar
+                page.fill("#appointmentZone", "invalid")
+                assert not page.is_visible("#downloadCalendar")
+                page.click("#previewCalendar")
+                assert "time zone" in page.inner_text("#calendarMessage")
+                assert not page.is_visible("#downloadCalendar")
             page.click("#add")
             page.locator("fieldset button").last.click()
         assert not errors, errors
