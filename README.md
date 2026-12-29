@@ -1,5 +1,9 @@
 # Clinic Visit Planner
 
+[Open calculator](https://clinic-visit-planner.humaneadage4096.chatgpt.site)
+
+**Scenario** · The first step takes 15 extra minutes. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 Work backwards from a clinic appointment to find when to start getting ready, leave home and check in.
 
 Enter the appointment time and add steps in order, such as getting ready, travel, parking and early check-in. Allow enough minutes for each step. The planner prints a timetable and flags any step that starts the previous day. No patient details are needed.
