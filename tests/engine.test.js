@@ -1,0 +1,37 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { calculate, example } from "../site/engine.js";
+const [options, rows] = example;
+test("worked example", () => {
+  const result = calculate(options, rows);
+  assert.equal(result[0], "Previous day · 23:30");
+  assert.equal(result[2].length, rows.length);
+});
+test("row boundaries", () => {
+  assert.throws(() => calculate(options, []));
+  assert.throws(() => calculate(options, Array(51).fill(rows[0])));
+  assert.equal(calculate(options, Array(50).fill(rows[0]))[2].length, 50);
+});
+test("reject missing or malformed values", () => {
+  for (const v of [
+    "",
+    null,
+    NaN,
+    "-1",
+    "1e4",
+    "0.0000001",
+    "1,000",
+    "9".repeat(40),
+  ]) {
+    assert.throws(() => calculate([v], rows));
+    assert.throws(() => calculate(options, [[v]]));
+  }
+});
+test("domain boundaries", () => {
+  assert.equal(calculate(["09:00"], [[30], [15]])[0], "08:15");
+  assert.equal(
+    calculate(["00:00"], [[1440], [1]])[0],
+    "2 days earlier · 23:59",
+  );
+  assert.throws(() => calculate(["24:00"], [[10]]));
+});
