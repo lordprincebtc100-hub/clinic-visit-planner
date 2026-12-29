@@ -1,3 +1,4 @@
+import { buildPreparation } from "./calendar.js";
 import { stress, scenario, encode, decode } from "./plan.js";
 import { settings, columns, example, calculate } from "./engine.js";
 const find = (s) => document.querySelector(s);
@@ -42,6 +43,8 @@ function dirty() {
   error.textContent = "";
   print.hidden = true;
   find("#save").hidden = true;
+  find("#calendarExport").hidden = true;
+  clearCalendarPreview();
   find("#pin").hidden = true;
   find("#add").disabled = entries.childElementCount >= 50;
 }
@@ -67,6 +70,8 @@ function add(values = [], title = "") {
   dirty();
 }
 function reset(data = [[], [[]], []]) {
+  find("#appointmentDate").value = "";
+  find("#appointmentZone").value = "";
   const [options, values, names] = data;
   find("#settings").replaceChildren(
     ...settings.map((v, i) => field(v, options[i])),
@@ -119,6 +124,7 @@ function show() {
     result.prepend(current);
     print.hidden = false;
     find("#save").hidden = false;
+    find("#calendarExport").hidden = false;
     find("#pin").hidden = false;
   } catch (e) {
     error.textContent = e.message;
@@ -214,5 +220,46 @@ picker.onchange = async () => {
   } catch (e) {
     error.textContent = e instanceof SyntaxError ? "Invalid JSON plan." : e.message;
     error.focus();
+  }
+};
+
+function clearCalendarPreview() {
+  find("#calendarMessage").textContent = "";
+  find("#downloadCalendar").hidden = true;
+}
+function buildCalendar(uid) {
+  return buildPreparation({
+    date: find("#appointmentDate").value,
+    time: read(find("#settings"))[0],
+    zone: find("#appointmentZone").value.trim(),
+    entries: Array.from(entries.children, row => read(row).slice(1)),
+    uid,
+  });
+}
+for (const id of ["#appointmentDate", "#appointmentZone"]) find(id).oninput = clearCalendarPreview;
+find("#previewCalendar").onclick = () => {
+  clearCalendarPreview();
+  try {
+    const preview = buildCalendar("preview");
+    find("#calendarMessage").textContent =
+      preview.start + " → " + preview.end + " (" + find("#appointmentZone").value.trim() + ") · " +
+      preview.durationMinutes + " minutes." +
+      (preview.offsetChanges ? " A clock change affects this block. It uses real elapsed time; confirm the displayed times with the clinic before importing." : "");
+    find("#downloadCalendar").hidden = false;
+  } catch (e) {
+    find("#calendarMessage").textContent = e.message;
+  }
+};
+find("#downloadCalendar").onclick = () => {
+  try {
+    const calendar = buildCalendar(crypto.randomUUID());
+    const link = element("a");
+    link.download = "personal-preparation.ics";
+    link.href = URL.createObjectURL(new Blob([calendar.file], { type: "text/calendar;charset=utf-8" }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  } catch (e) {
+    clearCalendarPreview();
+    find("#calendarMessage").textContent = e.message;
   }
 };

@@ -52,6 +52,15 @@
           <button id="pin" hidden>Pin for comparison</button>
           <button id="save" hidden>Save plan</button>
           <button id="print" hidden>Print or save PDF</button>
+          <section id="calendarExport" hidden>
+            <h3>Download a private calendar block</h3>
+            <p><small>Optional. Specify the appointment's actual date and time zone. The file contains only a generic preparation event, date and time; calendar imports may sync with your account or shared calendar.</small></p>
+            <label>Appointment date <input type="date" id="appointmentDate" min="2000-01-01" max="2099-12-31" /></label>
+            <label>Appointment time zone (IANA) <input type="text" id="appointmentZone" maxlength="64" placeholder="Europe/London" autocomplete="off" /></label>
+            <button type="button" id="previewCalendar">Preview calendar block</button>
+            <p id="calendarMessage" role="status" aria-live="polite"></p>
+            <button type="button" id="downloadCalendar" hidden>Download .ics</button>
+          </section>
           <div id="comparison" hidden>
             <hr />
             <h2>Pinned plan</h2>
