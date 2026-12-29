@@ -47,3 +47,8 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Midnight boundary", () => {
+  assert.equal(calculate(["00:30"], [[30]])[0], "00:00");
+  assert.equal(calculate(["00:30"], [[31]])[0], "Previous day · 23:59");
+});

@@ -1,10 +1,14 @@
 # Clinic Visit Planner
 
-## Project description
-
 Work backwards from a clinic appointment to find when to start getting ready, leave home and check in.
 
 Enter the appointment time and add steps in order, such as getting ready, travel, parking and early check-in. Allow enough minutes for each step. The planner prints a timetable and flags any step that starts the previous day. No patient details are needed.
+
+## Midnight boundary
+
+For a 00:30 appointment, 30 minutes of preparation starts at midnight. One extra minute moves the start to the previous day.
+
+[Calculation](site/engine.js) · [Regression test](tests/engine.test.js) · [Portfolio](https://github.com/lordprincebtc100-hub/data-analysis-portfolio)
 
 ## What you can do
 
@@ -73,10 +77,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
 Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Settings → Pages, then run **Test and publish** manually from main. Pushes run tests only.
-
-## Unconfirmed requirements
-
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
 
 ## Release and privacy
 
